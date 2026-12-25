@@ -1,0 +1,40 @@
+name: Something does not work
+description: An action fails, gives a wrong result or cannot be set up
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Everything here is public. Leave out your API key, private links and files you would not show to anybody.
+  - type: input
+    id: platform
+    attributes:
+      label: Version of the Novitora node, and of n8n
+      placeholder: Novitora 0.2.0, n8n 3.4.1, on n8n Cloud
+    validations:
+      required: true
+  - type: input
+    id: action
+    attributes:
+      label: Operation, or the trigger
+      placeholder: Convert a File
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: The exact words of the error help most.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it ourselves?
+      description: The steps, the format of the file and the settings. Does it also happen with a file from novitora/sample-files?
+    validations:
+      required: true
+  - type: input
+    id: job
+    attributes:
+      label: Job id
+      description: If the result shows one. It tells us nothing about your file.
