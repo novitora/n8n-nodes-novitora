@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Stop a release whose environment is missing or open to every branch.
+# Stop a release whose environment is missing or lets in more than its own release tags.
 #
 # Usage: GH_TOKEN=... GITHUB_REPOSITORY=owner/name scripts/check-environment.sh <environment>
 #
 # GitHub makes a missing environment by itself when a job names it, without any rule. So the job before the
-# release looks first: the environment has to exist, and only chosen branches and tags may use it.
+# release looks first: the environment has to exist and admit the tags v*.*.*, and nothing else.
 set -euo pipefail
 
 environment="${1:?usage: check-environment.sh <environment>}"
@@ -15,7 +15,12 @@ chosen_refs_only="$(gh api "repos/$repository/environments/$environment" --jq '.
   exit 1
 }
 [[ "$chosen_refs_only" == true ]] || {
-  echo "error: any branch may use the environment $environment; it has to admit only the tags v*" >&2
+  echo "error: any branch may use the environment $environment; it has to admit only the tags v*.*.*" >&2
   exit 1
 }
-echo "the environment $environment exists and admits only chosen branches and tags"
+admitted="$(gh api "repos/$repository/environments/$environment/deployment-branch-policies" --jq '[.branch_policies[] | "\(.type) \(.name)"] | join(", ")')"
+[[ "$admitted" == "tag v*.*.*" ]] || {
+  echo "error: the environment $environment admits \"$admitted\"; it has to admit only the tags v*.*.*" >&2
+  exit 1
+}
+echo "the environment $environment exists and admits only the tags v*.*.*"
