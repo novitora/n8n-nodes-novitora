@@ -22,3 +22,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    # @n8n/node-cli lints, formats and builds with these three. Their next major version comes with it.
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: prettier
+        update-types: ["version-update:semver-major"]
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
